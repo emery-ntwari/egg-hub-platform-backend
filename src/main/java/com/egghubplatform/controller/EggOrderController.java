@@ -8,6 +8,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -37,6 +40,13 @@ public class EggOrderController {
     @GetMapping("/all")
     public ResponseEntity<List<EggOrder>> getAllEggOrders() {
         return ResponseEntity.ok(eggOrderService.getAllEggOrders());
+    }
+
+    @GetMapping("/paged")
+    public ResponseEntity<Page<EggOrder>> getEggOrdersPaged(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size) {
+        return ResponseEntity.ok(eggOrderService.getEggOrdersPaged(page, size));
     }
 
     @GetMapping("/{id}")

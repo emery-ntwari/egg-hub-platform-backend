@@ -11,6 +11,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -56,6 +59,10 @@ public class EggOrderService {
 
     public List<EggOrder> getAllEggOrders() {
         return eggOrderRepository.findAll();
+    }
+
+    public Page<EggOrder> getEggOrdersPaged(int page, int size) {
+        return eggOrderRepository.findAll(PageRequest.of(page, size));
     }
 
     public Optional<EggOrder> getEggOrderById(UUID id) {
